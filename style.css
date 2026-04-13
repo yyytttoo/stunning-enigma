@@ -1,0 +1,113 @@
+/* --- 全局重置与基础样式 --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Microsoft YaHei', sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+a { text-decoration: none; color: inherit; }
+
+/* --- 首页样式 --- */
+.home-body {
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    justify-content: center;
+}
+.main-header { text-align: center; padding: 40px 20px; }
+.nav-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    padding: 20px;
+}
+.card-link {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+.card-link:hover { transform: translateY(-10px); }
+.avatar { font-size: 50px; margin-bottom: 10px; }
+
+/* --- 个人主页通用布局 (Flexbox) --- */
+header { width: 100%; padding: 20px; text-align: center; }
+.back-btn { background: #333; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 14px; }
+.profile-card {
+    background: #fff;
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.avatar-large { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 60px; border: 5px solid #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.profile-section { margin: 20px 0; text-align: left; }
+.profile-section h2 { margin-bottom: 15px; border-bottom: 2px solid currentColor; display: inline-block; }
+.skills { display: flex; gap: 10px; flex-wrap: wrap; }
+.tag { background: #eee; padding: 5px 10px; border-radius: 5px; font-size: 14px; }
+
+/* =========================================
+   郑丽：青色猫咪主题
+   ========================================= */
+.theme-zhengli {
+    background-color: #20B2AA; /* 青色背景 */
+    background-image: radial-gradient(#fff 20%, transparent 20%), radial-gradient(#fff 20%, transparent 20%);
+    background-size: 60px 60px; /* 白色波点 */
+    background-position: 0 0, 30px 30px;
+}
+.theme-zhengli .profile-card {
+    border: 4px solid #008B8B;
+    /* 猫咪头部形状：圆角 + 耳朵 */
+    border-radius: 30px 30px 30px 30px;
+}
+/* 猫耳朵伪元素 */
+.theme-zhengli .profile-card::before,
+.theme-zhengli .profile-card::after {
+    content: ''; position: absolute; top: -20px; width: 0; height: 0;
+    border-left: 20px solid transparent; border-right: 20px solid transparent;
+    border-bottom: 30px solid #008B8B;
+}
+.theme-zhengli .profile-card::before { left: 30px; }
+.theme-zhengli .profile-card::after { right: 30px; }
+.theme-zhengli .avatar-large { background: #E0FFFF; border-color: #20B2AA; }
+.theme-zhengli .tag { background: #E0FFFF; color: #008B8B; }
+
+/* =========================================
+   程蕊：浅蓝星星主题 (云朵框)
+   ========================================= */
+.theme-chengrui {
+    background-color: #87CEEB; /* 浅蓝背景 */
+    /* 星星贴图背景 */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" opacity="0.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>');
+    background-size: 80px 80px;
+}
+.theme-chengrui .profile-card {
+    border: 4px dashed #00BFFF; /* 虚线边框 */
+    border-radius: 50px 20px 50px 20px; /* 云朵/圆角形状 */
+    background: #F0F8FF;
+}
+.theme-chengrui .avatar-large { background: #FFF; border-color: #00BFFF; }
+/* 周围的小动物贴图装饰 */
+.theme-chengrui .profile-card::after {
+    content: '🐶 🐰'; position: absolute; bottom: -20px; right: -10px; font-size: 40px; transform: rotate(-15deg);
+}
+
+/* =========================================
+   文雨婷：浅粉云朵主题
+   ========================================= */
+.theme-wenyuting {
+    background-color: #FFB7C5; /* 浅粉背景 */
+    background-image: radial-gradient(#fff 30%, transparent 30%);
+    background-size: 40px 40px; /* 细密波点 */
+}
+.theme-wenyuting .profile-card {
+    border: 3px solid #FF69B4;
+    border-radius: 50px 20px 50px 20px; /* 云朵形状 */
+    background: #FFF0F5;
+}
+.theme-wenyuting .avatar-large { background: #FFF; border-color: #FF69B4; }
+/* 更多小动物贴图 */
+.theme-wenyuting .profile-card::after {
+    content: '🐻 🐼 🐨'; position: absolute; bottom: -25px; right: -15px; font-size: 40px; transform: rotate(10deg);
+}
